@@ -101,12 +101,15 @@ std::tuple<int, int, std::vector<Task>, std::vector<std::string>> Task::maximize
 			std::tuple<int, int, std::vector<Task>, std::vector<std::string>> result;
 			bool doigetreward = std::get<1>(dep.is_option(time, task_list)) != -1;
 			if (doigetreward)
-				result = dep.maximize_dependency_reward(time + dep.duration, reward + dep.taskreward, task_list_copy);
+				// do not add time yet! Must be added from first dependency
+				result = dep.maximize_dependency_reward(time, reward + dep.taskreward, task_list_copy);
 			else
-				result = dep.maximize_dependency_reward(time + dep.duration, reward, task_list_copy);
+				result = dep.maximize_dependency_reward(time, reward, task_list_copy);
 			results.push_back(result);
 			// add self to list
 			std::get<3>(results.at(i)).push_back(dep.taskid);
+			// add own time to list
+			std::get<0>(results.at(i)) += dep.duration;
 			// calculate value of other dependencies
 			std::vector<Task> task_list_copy2 = task_list_intersect;
 			task_list_copy2.erase(std::find(task_list_copy2.begin(), task_list_copy2.end(), dep));
