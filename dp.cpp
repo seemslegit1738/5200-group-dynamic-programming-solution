@@ -105,7 +105,10 @@ std::tuple<int, int, std::vector<Task>, std::vector<std::string>> Task::maximize
 			else
 				result = dep.maximize_dependency_reward(time + dep.duration, reward, task_list_copy);
 			results.push_back(result);
-			std::get<3>(results.at(i)).push_back(taskid);
+			// add self to list if not already there
+			auto& results_at_i_id_list = std::get<3>(results.at(i));
+			if (std::find(results_at_i_id_list.begin(), results_at_i_id_list.end(), taskid) == results_at_i_id_list.end())
+				std::get<3>(results.at(i)).push_back(taskid);
 			// calculate value of other dependencies
 			std::vector<Task> task_list_copy2 = task_list_intersect;
 			task_list_copy2.erase(std::find(task_list_copy2.begin(), task_list_copy2.end(), dep));
@@ -151,7 +154,7 @@ std::tuple<int, int, std::vector<Task>, std::vector<std::string>> Task::maximize
 		// all elements of results should contain the same list, as all solutions will execute all dependencies.
 		return {total_time, total_reward, std::get<2>(results.at(0)), std::get<3>(results.at(results.size() - 1))};
 	}
-	return {time, reward, task_list, {}};
+	return {time, reward, task_list, {taskid}};
 }
 
 void clear_memo_table() { memo_table.clear(); }
