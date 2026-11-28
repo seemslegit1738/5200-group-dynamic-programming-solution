@@ -151,7 +151,7 @@ std::tuple<int, int, std::vector<Task>, std::vector<std::string>> Task::maximize
 		// all elements of results should contain the same list, as all solutions will execute all dependencies.
 		return {total_time, total_reward, std::get<2>(results.at(0)), std::get<3>(results.at(results.size() - 1))};
 	}
-	return {time, reward, task_list, {taskid}};
+	return {time, reward, task_list, {}};
 }
 
 void clear_memo_table() { memo_table.clear(); }
