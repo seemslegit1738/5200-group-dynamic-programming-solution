@@ -1,9 +1,9 @@
 # To Do:
 
-- [ ] complete recursive solution
+- [x] complete recursive solution
   - [x] initial solution compiles
   - [x] debug until all fixed datasets are processed without crashing
-  - [ ] ensure that all outputs from recursive solution are correct
+  - [x] ensure that all outputs from recursive solution are correct
 - [x] add memo table and rebuild solution
   - [x] implement memo table to avoid repeated operations
   - [x] store chosen tasks in order within rewards vector to include optimal schedule in solution
