@@ -123,7 +123,7 @@ std::tuple<int, int, std::vector<Task>, std::vector<std::string>> Task::maximize
 						task_list_copy2.erase(it);
 				}
 			}
-			result2 = maximize_dependency_reward(std::get<0>(result), 0, task_list_copy2);
+			result2 = maximize_dependency_reward(std::get<0>(results.at(i)), 0, task_list_copy2);
 			// combine values
 			std::get<0>(results.at(i)) = std::get<0>(result2);
 			std::get<1>(results.at(i)) += std::get<1>(result2);
