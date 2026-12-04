@@ -150,7 +150,7 @@ std::tuple<int, int, std::vector<Task>, std::vector<std::string>> Task::maximize
 		std::sort(results.begin(), results.end(), [](const auto &a, const auto &b) { return std::get<1>(a) < std::get<1>(b); });
 		int total_reward = std::get<1>(results.at(results.size() - 1));
 		// time will be the same no matter the order
-		total_time += std::get<0>(results.at(0));
+		total_time = std::get<0>(results.at(0));
 		// create tuple of passed-in function args
 		// all elements of results should contain the same list, as all solutions will execute all dependencies.
 		return {total_time, total_reward, std::get<2>(results.at(0)), std::get<3>(results.at(results.size() - 1))};
