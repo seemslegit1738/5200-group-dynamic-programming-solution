@@ -47,7 +47,7 @@ std::tuple<std::vector<std::string>, int> Task::time_helper(std::tuple<std::vect
 			}
 		}
 
-		current_time += temp_time;
+		current_time = temp_time;
 	}
 	// update task list and time for current task
 	auto it = std::find(task_id_list.begin(), task_id_list.end(), taskid);
