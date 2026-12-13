@@ -6,19 +6,19 @@ Running this program requires a Linux environment. This can be done by running t
 
 ### Dependencies:
 
-	- g++ (latest version)
+	g++ (latest version)
 
 ### Run instructions
 
-	- Give the compilation script proper permissions:
+	Give the compilation script proper permissions:
 
 	``` chmod +x compile.sh ```
 
-	- Run the compilation script:
+	Run the compilation script:
 
 	``` ./compile.sh ```
 
-	- Run the executable file:
+	Run the executable file:
 
 	``` ./task_scheduling_dynamic.ex ```
 
