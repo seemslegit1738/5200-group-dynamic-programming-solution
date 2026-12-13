@@ -1,17 +1,30 @@
-# To Do:
+# Run Instructions
 
-- [x] complete recursive solution
-  - [x] initial solution compiles
-  - [x] debug until all fixed datasets are processed without crashing
-  - [x] ensure that all outputs from recursive solution are correct
-- [x] add memo table and rebuild solution
-  - [x] implement memo table to avoid repeated operations
-  - [x] store chosen tasks in order within rewards vector to include optimal schedule in solution
-- [x] translate test data to C++ and include file in main
-  - [ ] Translate to C++ the function for generating new test data
-- [ ] create docker container and build instructions
-  - [x] docker container
-  - [ ] instructions on how to use/run docker
-    - [ ] Windows
-    - [ ] MacOS
-  - [ ] Instructions on how to run natively on Linux
+Running this program requires a Linux environment. This can be done by running the project directly on a Linux machine, or using the provided Docker container.
+
+## Linux Environment
+
+### Dependencies:
+
+	- g++ (latest version)
+
+### Run instructions
+
+	- Give the compilation script proper permissions:
+
+	``` chmod +x compile.sh ```
+
+	- Run the compilation script:
+
+	``` ./compile.sh ```
+
+	- Run the executable file:
+
+	``` ./task_scheduling_dynamic.ex ```
+
+## Docker Container Instructions
+
+	- Install Docker (if not installed already)
+	- Run Docker container (Dockerfile provided)
+
+The program is scheduled to run upon the container being ran.
