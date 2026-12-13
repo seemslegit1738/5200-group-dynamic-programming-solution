@@ -12,15 +12,15 @@ Running this program requires a Linux environment. This can be done by running t
 
 	Give the compilation script proper permissions:
 
-	``` chmod +x compile.sh ```
+	 chmod +x compile.sh 
 
 	Run the compilation script:
 
-	``` ./compile.sh ```
+	 ./compile.sh 
 
 	Run the executable file:
 
-	``` ./task_scheduling_dynamic.ex ```
+	 ./task_scheduling_dynamic.ex 
 
 ## Docker Container Instructions
 
